@@ -1,0 +1,2 @@
+Sounds from "80 CC0 RPG SFX" by rubberduck (OpenGameArt), CC0 license.
+Source files: skill_wood=wood_01, skill_water=creature_slime_01, skill_metal=blade_01, skill_earth=stones_01, skill_fusion=spell_fire_07, dash=blade_02, ult=spell_fire_03.

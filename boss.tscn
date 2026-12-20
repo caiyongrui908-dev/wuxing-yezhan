@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://boss.gd" id="1_boss"]
+[ext_resource type="Texture2D" uid="uid://c77sk0bpgdern" path="res://assets/yanwang-sprite.png" id="2_sprite"]
+
+[node name="Boss" type="Node2D"]
+script = ExtResource("1_boss")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+z_index = 0
+centered = true
+scale = Vector2(0.65625, 0.65625)
+offset = Vector2(0, 105)

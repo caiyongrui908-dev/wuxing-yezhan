@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://impact_ring.gd" id="1_impact_ring"]
+
+[node name="ImpactRing" type="Node2D"]
+z_index = 6
+script = ExtResource("1_impact_ring")

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://lava_eruption.gd" id="1_lava_eruption"]
+
+[node name="LavaEruption" type="Node2D"]
+z_index = -1
+script = ExtResource("1_lava_eruption")

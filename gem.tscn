@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gem.gd" id="1_gem"]
+
+[node name="Gem" type="Node2D"]
+script = ExtResource("1_gem")
+
+[node name="Glow" type="Polygon2D" parent="."]
+color = Color(0.28, 0.9, 0.95, 0.22)
+polygon = PackedVector2Array(-9, -9, 9, -9, 9, 9, -9, 9)
+rotation = 0.785398
+
+[node name="Shape" type="Polygon2D" parent="."]
+color = Color(0.45, 0.98, 0.98, 1)
+polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+rotation = 0.785398

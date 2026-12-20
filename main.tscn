@@ -1,0 +1,599 @@
+[gd_scene load_steps=35 format=3]
+
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
+[ext_resource type="Shader" path="res://ground.gdshader" id="2_ground_shader"]
+[ext_resource type="Script" path="res://camera_follow.gd" id="3_camera_follow"]
+[ext_resource type="Script" path="res://game.gd" id="4_game"]
+[ext_resource type="Script" path="res://spawner.gd" id="5_spawner"]
+[ext_resource type="Script" path="res://hud.gd" id="6_hud"]
+[ext_resource type="Script" path="res://death_screen.gd" id="7_death_screen"]
+[ext_resource type="Script" path="res://gem_pool.gd" id="8_gem_pool"]
+[ext_resource type="PackedScene" path="res://upgrade_panel.tscn" id="9_upgrade_panel"]
+[ext_resource type="Script" path="res://heal_pack_pool.gd" id="10_heal_pack_pool"]
+[ext_resource type="Script" path="res://damage_number_pool.gd" id="11_damage_number_pool"]
+[ext_resource type="Script" path="res://death_burst_pool.gd" id="12_death_burst_pool"]
+[ext_resource type="Script" path="res://impact_ring_pool.gd" id="13_impact_ring_pool"]
+[ext_resource type="Shader" path="res://damage_flash.gdshader" id="14_damage_flash_shader"]
+[ext_resource type="Script" path="res://boss_bullet_pool.gd" id="15_boss_bullet_pool"]
+[ext_resource type="Script" path="res://encounter_manager.gd" id="16_encounter_manager"]
+[ext_resource type="Script" path="res://encounter_arrow.gd" id="17_encounter_arrow"]
+
+[sub_resource type="Environment" id="Environment_glow"]
+background_mode = 1
+background_color = Color(0.02, 0.04, 0.12, 1)
+glow_enabled = true
+glow_levels/1 = true
+glow_levels/2 = true
+glow_levels/3 = true
+glow_intensity = 0.28
+glow_strength = 0.65
+glow_bloom = 0.12
+glow_mix = 0.40
+glow_hdr_threshold = 0.88
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+shader = ExtResource("2_ground_shader")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_damage_flash"]
+shader = ExtResource("14_damage_flash_shader")
+shader_parameter/flash_color = Color(0.95, 0.08, 0.12, 0.55)
+shader_parameter/intensity = 0.0
+
+[sub_resource type="SystemFont" id="SystemFont_hud"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Noto Sans CJK SC")
+allow_system_fallback = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.09, 0.05, 0.06, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.17, 0.19, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.85, 0.16, 0.19, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shield_bg"]
+bg_color = Color(0.08, 0.07, 0.03, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.46, 0.37, 0.12, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shield_fill"]
+bg_color = Color(0.96, 0.78, 0.24, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_bg"]
+bg_color = Color(0.09, 0.02, 0.03, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.14, 0.18, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_fill"]
+bg_color = Color(0.92, 0.12, 0.16, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exp_bg"]
+bg_color = Color(0.04, 0.09, 0.1, 0.9)
+border_width_bottom = 1
+border_color = Color(0.16, 0.45, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exp_fill"]
+bg_color = Color(0.24, 0.82, 0.86, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.03, 0.04, 0.05, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.2, 0.24, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dash_bg"]
+bg_color = Color(0.03, 0.08, 0.14, 0.85)
+border_width_bottom = 1
+border_color = Color(0.12, 0.35, 0.55, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dash_fill"]
+bg_color = Color(0.22, 0.72, 0.94, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ult_bg"]
+bg_color = Color(0.08, 0.07, 0.04, 0.9)
+border_width_bottom = 1
+border_color = Color(0.46, 0.37, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ult_fill"]
+bg_color = Color(0.96, 0.78, 0.22, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("4_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_glow")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="World" instance=ExtResource("1_player")]
+position = Vector2(0, 0)
+
+[node name="GemPool" type="Node" parent="."]
+script = ExtResource("8_gem_pool")
+world_path = NodePath("../World")
+player_path = NodePath("../World/Player")
+
+[node name="HealPackPool" type="Node" parent="."]
+script = ExtResource("10_heal_pack_pool")
+world_path = NodePath("../World")
+player_path = NodePath("../World/Player")
+
+[node name="DamageNumberPool" type="Node" parent="."]
+script = ExtResource("11_damage_number_pool")
+world_path = NodePath("../World")
+
+[node name="DeathBurstPool" type="Node" parent="."]
+script = ExtResource("12_death_burst_pool")
+world_path = NodePath("../World")
+
+[node name="ImpactRingPool" type="Node" parent="."]
+script = ExtResource("13_impact_ring_pool")
+world_path = NodePath("../World")
+
+[node name="BossBulletPool" type="Node2D" parent="."]
+script = ExtResource("15_boss_bullet_pool")
+
+[node name="Spawner" type="Node" parent="."]
+script = ExtResource("5_spawner")
+world_path = NodePath("../World")
+player_path = NodePath("../World/Player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("3_camera_follow")
+target_path = NodePath("../World/Player")
+
+[node name="Ground" type="Polygon2D" parent="Camera2D"]
+z_index = -10
+color = Color(0.06, 0.09, 0.2, 1)
+material = SubResource("ShaderMaterial_ground")
+polygon = PackedVector2Array(-8000, -8000, 8000, -8000, 8000, 8000, -8000, 8000)
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("16_encounter_manager")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="DamageFlash" type="ColorRect" parent="HUD"]
+material = SubResource("ShaderMaterial_damage_flash")
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="ExpBar" type="ProgressBar" parent="HUD"]
+anchor_right = 1.0
+offset_bottom = 18.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_exp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_exp_fill")
+value = 0.0
+show_percentage = false
+
+[node name="Value" type="Label" parent="HUD/ExpBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.78, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.09, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 12
+text = "经验 0 / 8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UltimateBar" type="ProgressBar" parent="HUD"]
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ult_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ult_fill")
+value = 0.0
+show_percentage = false
+
+[node name="DashBar" type="ProgressBar" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 34.0
+offset_right = -24.0
+offset_bottom = 42.0
+grow_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_dash_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dash_fill")
+value = 0.0
+show_percentage = false
+
+[node name="Health" type="ProgressBar" parent="HUD"]
+offset_left = 24.0
+offset_top = 26.0
+offset_right = 304.0
+offset_bottom = 54.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Value" type="Label" parent="HUD/Health"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.02, 0.02, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 16
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shield" type="ProgressBar" parent="HUD"]
+visible = false
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 304.0
+offset_bottom = 78.0
+theme_override_styles/background = SubResource("StyleBoxFlat_shield_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_shield_fill")
+value = 0.0
+show_percentage = false
+
+[node name="Value" type="Label" parent="HUD/Shield"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.01, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 11
+text = "护盾 0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossName" type="Label" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 22.0
+offset_right = 280.0
+offset_bottom = 46.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.01, 0.01, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 18
+text = "夜魇王"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 46.0
+offset_right = 280.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_boss_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_fill")
+value = 100.0
+show_percentage = false
+
+[node name="Value" type="Label" parent="HUD/BossBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.01, 0.01, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 12
+text = "3600 / 3600"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 82.0
+offset_right = 180.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.01, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 22
+text = "Lv.1"
+
+[node name="InfoLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 118.0
+offset_right = 640.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(0.74, 0.84, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.04, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 16
+text = "WASD / 方向键 移动"
+
+[node name="SkillLabel" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 146.0
+offset_right = 900.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.72, 0.92, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.04, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 16
+text = "技能 1/4　爆裂火球 Lv.1　空　空　空"
+
+[node name="FusionLabel" type="Label" parent="HUD"]
+visible = false
+offset_left = 24.0
+offset_top = 176.0
+offset_right = 900.0
+offset_bottom = 202.0
+theme_override_colors/font_color = Color(1, 0.82, 0.30, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.01, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 17
+text = "融合　燎原火海"
+
+[node name="StatsLabel" type="Label" parent="HUD"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 26.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.87, 0.92, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.04, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 20
+text = "时间 00:00    击杀 0"
+horizontal_alignment = 2
+
+[node name="EnemyLabel" type="Label" parent="HUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -44.0
+offset_right = 400.0
+offset_bottom = -18.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.62, 0.72, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.04, 0.85)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 16
+text = "场上敌人 0"
+
+[node name="FusionBanner" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -92.0
+offset_right = 420.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.04, 0.01, 0.98)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 44
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossWarningLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -50.0
+offset_right = 500.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.18, 0.12, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.01, 0.01, 0.98)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 56
+text = "夜魇王降临"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EncounterArrow" type="Node2D" parent="HUD"]
+script = ExtResource("17_encounter_arrow")
+
+[node name="UpgradePanel" parent="." instance=ExtResource("9_upgrade_panel")]
+
+[node name="DeathScreen" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+script = ExtResource("7_death_screen")
+
+[node name="Root" type="Control" parent="DeathScreen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="DeathScreen/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Panel" type="PanelContainer" parent="DeathScreen/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -225.0
+offset_right = 250.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="DeathScreen/Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="DeathScreen/Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="DeathScreen/Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.45, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.01, 0.01, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 38
+text = "游戏结束"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="DeathScreen/Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.93, 0.88, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 22
+text = "存活时间    00:00"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="DeathScreen/Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 22
+text = "等级    Lv.1"
+horizontal_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="DeathScreen/Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.93, 0.88, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 22
+text = "击杀数    0"
+horizontal_alignment = 1
+
+[node name="SpiritLabel" type="Label" parent="DeathScreen/Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.94, 0.55, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 18
+text = "灵石 +0（余额 0）"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="DeathScreen/Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 21
+text = "重新开始"
+
+[node name="EndlessButton" type="Button" parent="DeathScreen/Root/Panel/Margin/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 21
+text = "无尽模式"
+
+[node name="MenuButton" type="Button" parent="DeathScreen/Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 21
+text = "返回主菜单"
+

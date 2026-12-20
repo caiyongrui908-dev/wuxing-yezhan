@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://dfwfr0bpgderk" path="res://assets/yeyan-sprite.png" id="2_sprite"]
+
+[node name="Enemy" type="Node2D"]
+script = ExtResource("1_enemy")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+z_index = 0
+centered = true
+scale = Vector2(0.1875, 0.1875)
+offset = Vector2(0, 30)
+
+[node name="AffixLabel" type="Label" parent="."]
+visible = false
+offset_left = -60.0
+offset_top = -90.0
+offset_right = 60.0
+offset_bottom = -70.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+
+[node name="ElementLabel" type="Label" parent="."]
+visible = false
+offset_left = -60.0
+offset_top = -84.0
+offset_right = 60.0
+offset_bottom = -64.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.06, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+mouse_filter = 2

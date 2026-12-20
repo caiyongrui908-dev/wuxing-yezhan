@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://sword_projectile.gd" id="1_sword_projectile"]
+
+[node name="SwordProjectile" type="Node2D"]
+script = ExtResource("1_sword_projectile")

@@ -1,0 +1,16 @@
+.godot/
+build/
+*.exe
+*.pck
+*.wasm
+save.cfg
+*.log
+*.err
+*.out
+*.status
+audio/bgm.ogg
+audio/boss_bgm.ogg
+audio/final_boss_bgm.ogg
+audio/final_boss_phase2_bgm.ogg
+audio/victory_bgm.ogg
+audio/defeat_bgm.ogg

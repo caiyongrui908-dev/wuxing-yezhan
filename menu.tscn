@@ -1,0 +1,466 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://menu.gd" id="1_menu"]
+
+[sub_resource type="SystemFont" id="SystemFont_menu"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Noto Sans CJK SC")
+allow_system_fallback = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_panel"]
+bg_color = Color(0.025, 0.05, 0.045, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.58, 0.28, 0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_help_panel"]
+bg_color = Color(0.03, 0.06, 0.055, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.58, 0.28, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+bg_color = Color(0.08, 0.16, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.52, 0.44, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+bg_color = Color(0.12, 0.25, 0.21, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.88, 0.64, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+bg_color = Color(0.18, 0.35, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.98, 0.72, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.075, 0.055, 1)
+
+[node name="TopGlow" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 6.0
+grow_horizontal = 2
+color = Color(0.36, 0.62, 0.34, 0.45)
+
+[node name="BottomGlow" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.36, 0.62, 0.34, 0.45)
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -280.0
+offset_right = 320.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 30
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.05, 0.01, 0.98)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 64
+text = "五行夜战"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.88, 0.72, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 18
+text = "夜魇无尽 · 相生破局"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="RecordTitle" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.82, 0.58, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 20
+text = "最高纪录"
+horizontal_alignment = 1
+
+[node name="BestTimeLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.86, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 25
+text = "最长存活    00:00"
+horizontal_alignment = 1
+
+[node name="BestLevelLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.45, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 25
+text = "最高等级    Lv.1"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "开始游戏"
+
+[node name="HelpButton" type="Button" parent="Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "玩法说明"
+
+[node name="TrainButton" type="Button" parent="Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "修炼"
+
+[node name="QuitButton" type="Button" parent="Root/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "退出游戏"
+
+[node name="HintLabel" type="Label" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.68, 0.58, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 14
+text = "WASD / 方向键移动 · 技能自动施放 · 15:00 迎战夜魇王 · Shift 冲刺 · 空格 五行爆发（攒满可用）"
+horizontal_alignment = 1
+
+[node name="HelpOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="HelpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="PanelContainer" parent="HelpOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -310.0
+offset_right = 430.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_help_panel")
+
+[node name="Margin" type="MarginContainer" parent="HelpOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="HelpOverlay/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HelpTitle" type="Label" parent="HelpOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.05, 0.01, 0.98)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 34
+text = "玩法说明"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="HelpOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="HelpText" type="Label" parent="HelpOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.92, 0.95, 0.9, 1)
+theme_override_constants/line_spacing = 6
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 18
+text = "子夜将至，夜魇倾巢。你是手提桃木剑的道士，活过十五分钟，迎战夜魇王。\n\n操作：WASD 移动，技能自动释放。Shift 冲刺（期间无敌），空格释放五行爆发（杀怪攒能量，满了才能放）。\n\n升级三选一：金、木、水、火、土五种法术任意搭配，两种相生融合出更强的招式，如燎原火海、寒锋剑雨、金钟罩。\n\n夜越深怪越强，经验也越多。精英魇将带词缀登场，十五分钟时夜魇王亲自下场。撑过去，就是天亮。\n\n敌人带五行属性，用相克的技能打伤害更高：金克木、木克土、土克水、水克火、火克金。\n\n地图上出现发光标记是奇遇，走过去触发，有商人、祭坛和宝箱。\n\n每局结束获得灵石，在主菜单「修炼」里买永久强化。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HelpCloseButton" type="Button" parent="HelpOverlay/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "返回主菜单"
+
+[node name="TrainOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="TrainOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="PanelContainer" parent="TrainOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -310.0
+offset_right = 380.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_help_panel")
+
+[node name="Margin" type="MarginContainer" parent="TrainOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="TrainOverlay/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TrainTitle" type="Label" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.34, 1)
+theme_override_colors/font_outline_color = Color(0.10, 0.05, 0.01, 0.98)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 30
+text = "修炼"
+horizontal_alignment = 1
+
+[node name="BalanceLabel" type="Label" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.94, 0.55, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 16
+text = "灵石余额：0"
+horizontal_alignment = 1
+
+[node name="SeparatorTrain" type="HSeparator" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="SwordRow" type="Label" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 16
+text = "剑气  Lv.0/5    攻击力 +5%/级"
+horizontal_alignment = 1
+
+[node name="SwordBuy" type="Button" parent="TrainOverlay/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "升级（50 灵石）"
+
+[node name="PhysiqueRow" type="Label" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 16
+text = "体魄  Lv.0/5    生命上限 +10/级"
+horizontal_alignment = 1
+
+[node name="PhysiqueBuy" type="Button" parent="TrainOverlay/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "升级（50 灵石）"
+
+[node name="GaleRow" type="Label" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 16
+text = "疾风  Lv.0/5    移速 +3%/级"
+horizontal_alignment = 1
+
+[node name="GaleBuy" type="Button" parent="TrainOverlay/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "升级（50 灵石）"
+
+[node name="WisdomRow" type="Label" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.9, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 16
+text = "悟性  Lv.0/5    经验获取 +5%/级"
+horizontal_alignment = 1
+
+[node name="WisdomBuy" type="Button" parent="TrainOverlay/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "升级（50 灵石）"
+
+[node name="SeparatorTrainBot" type="HSeparator" parent="TrainOverlay/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="TrainCloseButton" type="Button" parent="TrainOverlay/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "返回主菜单"
+
